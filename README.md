@@ -22,19 +22,16 @@ traffic and noise quality indicators, overall ratings and
 direction rankings, supporting environmental monitoring
 and sustainable mobility strategies.
 
-The RESTful API and its Swagger UI were developed by
-[Dr. Andrea Sbrana](https://github.com/andreasbrana),
-Head of the Environmental Information System Unit (SIA)
-of the Municipality of Pisa.
-
 ## License
 
 Copyright (c) 2026 Municipality of Pisa (Comune di Pisa).
 
-This software was developed by the Environmental Information
-System Unit (SIA) of the Municipality of Pisa within the
-framework of the CLASTER Project, co-funded by the Interreg
-Italy-France Maritime 2021–2027 Programme.
+This software was developed by
+[Dr. Andrea Sbrana](https://github.com/andreasbrana),
+Head of the Environmental Information System Unit (SIA) of
+the Municipality of Pisa, within the framework of the CLASTER
+Project, co-funded by the Interreg Italy-France Maritime
+2021–2027 Programme.
 
 This software is licensed under the GNU Affero General Public
 License, version 3 or any later version (AGPL-3.0-or-later).
