@@ -1,0 +1,80 @@
+
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  documentation-check:
+
+    runs-on: windows-2022
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check README.md
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "README.md" -PathType Leaf)) {
+              throw "README.md not found."
+          }
+
+          $content = Get-Content "README.md" -Raw
+
+          if ([string]::IsNullOrWhiteSpace($content)) {
+              throw "README.md is empty."
+          }
+
+          if ($content -notmatch '(?m)^#\s+\S') {
+              throw "Markdown title not found."
+          }
+
+          Write-Host "[OK] README.md exists."
+          Write-Host "[OK] README.md is not empty."
+          Write-Host "[OK] Markdown title found."
+
+          $badges = @(
+              "Language",
+              "Framework",
+              "Platform",
+              "Architecture",
+              "Technology",
+              "Database",
+              "Specification",
+              "Documentation",
+              "Authentication",
+              "Status"
+          )
+
+          $missing = @()
+
+          foreach ($badge in $badges) {
+              if ($content.Contains("badge/$badge-")) {
+                  Write-Host "[OK] Badge found: $badge"
+              }
+              else {
+                  $missing += $badge
+                  Write-Host "[ERROR] Missing badge: $badge"
+              }
+          }
+
+          if ($missing.Count -gt 0) {
+              throw "Missing badges: $($missing -join ', ')"
+          }
+
+          Write-Host ""
+          Write-Host "All documentation checks passed."
