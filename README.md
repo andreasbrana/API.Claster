@@ -54,3 +54,4 @@ See the [LICENSE](LICENSE) file for the full license text.
 ![Status](https://img.shields.io/badge/Status-Development-orange)
 [![Documentation](https://github.com/andreasbrana/API.Claster/actions/workflows/documentation.yml/badge.svg?branch=main&event=push)](https://github.com/andreasbrana/API.Claster/actions/workflows/documentation.yml)
 [![Repository Governance](https://github.com/andreasbrana/API.Claster/actions/workflows/governance.yml/badge.svg?branch=main&event=push)](https://github.com/andreasbrana/API.Claster/actions/workflows/governance.yml)
+![License](https://img.shields.io/github/license/andreasbrana/API.Claster)
