@@ -37,8 +37,7 @@ framework of the CLASTER Project, co-funded by the Interreg
 Italy-France Maritime 2021–2027 Programme.
 
 This software is licensed under the GNU Affero General Public
-License, version 3 or (at your option) any later version
-(AGPL-3.0-or-later).
+License, version 3 or any later version (AGPL-3.0-or-later).
 
 See the [LICENSE](LICENSE) file for the full license text.
 
