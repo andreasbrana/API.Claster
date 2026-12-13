@@ -1,0 +1,152 @@
+
+name: Repository Governance
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  governance-check:
+
+    runs-on: windows-2022
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check repository structure
+        shell: pwsh
+        run: |
+          $errors = 0
+          $warnings = 0
+
+          $tracked = @(git -c core.quotepath=false ls-files)
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "Unable to retrieve tracked files."
+          }
+
+          # REQUIRED FILES
+
+          Write-Host ""
+          Write-Host "=== REQUIRED FILES ==="
+
+          $required = @(
+              "README.md",
+              ".gitignore",
+              ".gitattributes",
+              ".github/workflows/documentation.yml",
+              ".github/workflows/governance.yml"
+          )
+
+          foreach ($file in $required) {
+              if ($tracked -ccontains $file) {
+                  Write-Host "[OK] $file"
+              }
+              else {
+                  Write-Host "::error::Missing required file: $file"
+                  $errors++
+              }
+          }
+
+          # RECOMMENDED FILES
+
+          Write-Host ""
+          Write-Host "=== RECOMMENDED FILES ==="
+
+          $recommended = @(
+              "CHANGELOG.md",
+              "ARCHITECTURE.md",
+              "DEPLOYMENT.md",
+              "SECURITY.md",
+              "LICENSE"
+          )
+
+          foreach ($file in $recommended) {
+              if ($tracked -ccontains $file) {
+                  Write-Host "[OK] $file"
+              }
+              else {
+                  Write-Host "::warning::Missing recommended file: $file"
+                  $warnings++
+              }
+          }
+
+          # DEVELOPMENT STRUCTURE
+
+          Write-Host ""
+          Write-Host "=== DEVELOPMENT STRUCTURE ==="
+
+          if ($tracked -match '\.(sln|slnx)$') {
+              Write-Host "[OK] Solution file found."
+          }
+          else {
+              Write-Host "::warning::No solution file found."
+              $warnings++
+          }
+
+          if ($tracked -match '\.csproj$') {
+              Write-Host "[OK] C# project file found."
+          }
+          else {
+              Write-Host "::warning::No C# project file found."
+              $warnings++
+          }
+
+          # FORBIDDEN FILES
+
+          Write-Host ""
+          Write-Host "=== FORBIDDEN FILES ==="
+
+          $forbidden = @(
+              '(^|/)(\.vs|bin|obj)/',
+              '\.(user|suo|pfx|p12)$',
+              '(^|/)\.env$'
+          )
+
+          $violations = @(
+              foreach ($file in $tracked) {
+                  foreach ($pattern in $forbidden) {
+                      if ($file -match $pattern) {
+                          $file
+                          break
+                      }
+                  }
+              }
+          )
+
+          if ($violations.Count -eq 0) {
+              Write-Host "[OK] No forbidden files found."
+          }
+          else {
+              foreach ($file in $violations) {
+                  Write-Host "::error::Forbidden tracked file: $file"
+                  $errors++
+              }
+          }
+
+          # FINAL SUMMARY
+
+          Write-Host ""
+          Write-Host "=== GOVERNANCE SUMMARY ==="
+          Write-Host "Tracked files: $($tracked.Count)"
+          Write-Host "Errors: $errors"
+          Write-Host "Warnings: $warnings"
+
+          if ($errors -gt 0) {
+              throw "Repository governance checks failed."
+          }
+
+          Write-Host "Repository governance checks passed."
