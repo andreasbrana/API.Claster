@@ -26,6 +26,21 @@ The RESTful API and its Swagger UI were developed by
 Head of the Environmental Information System Unit (SIA)
 of the Municipality of Pisa.
 
+## License
+
+Copyright (c) 2026 Municipality of Pisa (Comune di Pisa).
+
+This software was developed by the Environmental Information
+System Unit (SIA) of the Municipality of Pisa within the
+framework of the CLASTER Project, co-funded by the Interreg
+Italy-France Maritime 2021–2027 Programme.
+
+This software is licensed under the GNU Affero General Public
+License, version 3 or (at your option) any later version
+(AGPL-3.0-or-later).
+
+See the [LICENSE](LICENSE) file for the full license text.
+
 ![Language](https://img.shields.io/badge/Language-C%23-green)
 ![Framework](https://img.shields.io/badge/Framework-.NET%208-512BD4)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20Server-blue)
