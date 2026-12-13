@@ -28,7 +28,7 @@ of the Municipality of Pisa.
 
 ![Language](https://img.shields.io/badge/Language-C%23-green)
 ![Framework](https://img.shields.io/badge/Framework-.NET%208-512BD4)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Platform](https://img.shields.io/badge/Platform-Windows%20Server-blue)
 ![Database](https://img.shields.io/badge/Database-SQL%20Server-red)
 ![Status](https://img.shields.io/badge/Status-Development-orange)
 
