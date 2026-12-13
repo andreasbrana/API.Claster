@@ -27,6 +27,7 @@ Head of the Environmental Information System Unit (SIA)
 of the Municipality of Pisa.
 
 ![Language](https://img.shields.io/badge/Language-C%23-green)
+![Framework](https://img.shields.io/badge/Framework-.NET%208-512BD4?logo=dotnet&logoColor=white)
 ![Framework](https://img.shields.io/badge/Framework-.NET%204.8-purple)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![Database](https://img.shields.io/badge/Database-SQL%20Server-red)
