@@ -1,6 +1,6 @@
-# CLASTER Project REST API
+# CLASTER project REST API
 
-[CLASTER Project](https://interreg-marittimo.eu/web/claster)
+[CLASTER project](https://interreg-marittimo.eu/web/claster)
 (Compatibility and Sustainability of Port Noise), co-funded
 by the Interreg Italy-France Maritime 2021–2027 Programme,
 aimed at reducing the noise impact of port activities and
@@ -30,7 +30,7 @@ This software was developed by
 [Dr. Andrea Sbrana](https://github.com/andreasbrana),
 Head of the Environmental Information System Unit (SIA) of
 the Municipality of Pisa, within the framework of the CLASTER
-Project, co-funded by the Interreg Italy-France Maritime
+project, co-funded by the Interreg Italy-France Maritime
 2021–2027 Programme.
 
 This software is licensed under the GNU Affero General Public
