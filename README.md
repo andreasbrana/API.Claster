@@ -36,4 +36,4 @@ of the Municipality of Pisa.
 ![Documentation](https://img.shields.io/badge/Documentation-Swagger%20UI-85EA2D)
 ![Authentication](https://img.shields.io/badge/Authentication-API%20Key-darkgreen)
 ![Status](https://img.shields.io/badge/Status-Development-orange)
-
+[![Documentation](https://github.com/andreasbrana/API.Claster/actions/workflows/documentation.yml/badge.svg?branch=main&event=push)](https://github.com/andreasbrana/API.Claster/actions/workflows/documentation.yml)
