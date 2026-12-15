@@ -1,0 +1,114 @@
+/* ==========================================
+   CLASTER Project API - Schema Descriptions
+   ========================================== */
+
+/* Intestazione dello schema chiuso: titolo e descrizione su due righe. */
+.swagger-ui section.models .claster-schema-heading {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: normal;
+    max-width: 100%;
+}
+
+.swagger-ui section.models .claster-schema-heading > .model-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.swagger-ui section.models .claster-schema-description {
+    display: block;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #555b66;
+    overflow-wrap: anywhere;
+}
+
+/* Associa le icone locali ai nomi degli schemi. */
+.swagger-ui section.models .model-container[data-name="Direction"] {
+    --claster-schema-icon: url("icons/route.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="DirectionRating"] {
+    --claster-schema-icon: url("icons/star.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="HttpValidationProblemDetails"] {
+    --claster-schema-icon: url("icons/clipboard-x.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="Place"] {
+    --claster-schema-icon: url("icons/map-pin.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="ProblemDetails"] {
+    --claster-schema-icon: url("icons/circle-alert.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="ReferencePeriod"] {
+    --claster-schema-icon: url("icons/calendar-clock.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayload"] {
+    --claster-schema-icon: url("icons/file-json.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayloadStatusResponse"] {
+    --claster-schema-icon: url("icons/activity.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayloadWriteResponse"] {
+    --claster-schema-icon: url("icons/database-zap.svg");
+}
+
+.swagger-ui section.models .model-container[data-name="TrafficLevel"] {
+    --claster-schema-icon: url("icons/gauge.svg");
+}
+
+/* Le icone sono decorative e non alterano i controlli nativi. */
+.swagger-ui section.models .model-container[data-name="Direction"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="DirectionRating"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="HttpValidationProblemDetails"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="Place"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="ProblemDetails"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="ReferencePeriod"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayload"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayloadStatusResponse"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayloadWriteResponse"] .claster-schema-heading,
+.swagger-ui section.models .model-container[data-name="TrafficLevel"] .claster-schema-heading {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+}
+
+.swagger-ui section.models .model-container[data-name="Direction"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="DirectionRating"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="HttpValidationProblemDetails"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="Place"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="ProblemDetails"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="ReferencePeriod"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayload"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayloadStatusResponse"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="TrafficAnalysisPayloadWriteResponse"] .claster-schema-heading::before,
+.swagger-ui section.models .model-container[data-name="TrafficLevel"] .claster-schema-heading::before {
+    content: "";
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 24px;
+    height: 24px;
+    align-self: center;
+    background-color: #3b4151;
+    -webkit-mask: var(--claster-schema-icon, none) center / contain no-repeat;
+    mask: var(--claster-schema-icon, none) center / contain no-repeat;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .swagger-ui section.models .claster-schema-description {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,49 @@
+/* ==========================================
+   CLASTER Project API - Operation Icons
+   ========================================== */
+
+/* Associa le icone alle operazioni mediante metodo HTTP e percorso OpenAPI.
+   I selettori si riferiscono al markup di Swagger UI 5.29.2. */
+.swagger-ui .opblock-summary-post .opblock-summary-path[data-path="/traffic-analysis/payload"]::before {
+    content: "";
+    --claster-operation-icon: url("icons/database-zap.svg");
+}
+
+.swagger-ui .opblock-summary-get .opblock-summary-path[data-path="/traffic-analysis/payload/{id}"]::before {
+    content: "";
+    --claster-operation-icon: url("icons/search.svg");
+}
+
+.swagger-ui .opblock-summary-get .opblock-summary-path[data-path="/traffic-analysis/payload/{id}/status"]::before {
+    content: "";
+    --claster-operation-icon: url("icons/activity.svg");
+}
+
+.swagger-ui .opblock-summary-delete .opblock-summary-path[data-path="/traffic-analysis/payload/{id}"]::before {
+    content: "";
+    --claster-operation-icon: url("icons/trash-2.svg");
+}
+
+/* Stile condiviso: le maschere SVG consentono di centralizzare il colore.
+   Le operazioni prive di associazione non generano alcuna icona. */
+.swagger-ui .opblock-summary .opblock-summary-path[data-path]::before {
+    display: block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    background-color: #3b4151;
+    -webkit-mask: var(--claster-operation-icon, none) center / contain no-repeat;
+    mask: var(--claster-operation-icon, none) center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* Riduce l'ingombro delle icone sui dispositivi mobili. */
+@media (max-width: 768px) {
+    .swagger-ui .opblock-summary .opblock-summary-path[data-path]::before {
+        flex-basis: 20px;
+        width: 20px;
+        height: 20px;
+        margin-right: 6px;
+    }
+}

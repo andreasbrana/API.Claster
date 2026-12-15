@@ -1,0 +1,227 @@
+{
+	"$defs": {
+		"Direction": {
+			"additionalProperties": false,
+			"description": "Una direzione stradale monitorata (un percorso orientato costituito da archi della rete SUMO).",
+			"properties": {
+				"id": {
+					"description": "Identificativo univoco della direzione stradale (UUID v4).",
+					"format": "uuid4",
+					"title": "Id",
+					"type": "string",
+					"pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+				},
+				"name": {
+					"description": "Nome della direzione stradale.",
+					"minLength": 1,
+					"title": "Name",
+					"type": "string"
+				},
+				"distance_m": {
+					"description": "Lunghezza in metri della direzione stradale.",
+					"exclusiveMinimum": 0.0,
+					"title": "Distance M",
+					"type": "number"
+				},
+				"travel_time_s": {
+					"description": "Tempo di percorrenza alle attuali condizioni di traffico [s].",
+					"exclusiveMinimum": 0.0,
+					"title": "Travel Time S",
+					"type": "number"
+				},
+				"average_speed_kmh": {
+					"description": "Velocita media di percorrenza alle attuali condizioni [km/h].",
+					"exclusiveMinimum": 0.0,
+					"title": "Average Speed Kmh",
+					"type": "number"
+				},
+				"traffic_level": {
+					"$ref": "#/$defs/TrafficLevel",
+					"description": "Livello di congestione del traffico della direzione stradale rispetto a uno standard."
+				},
+				"rating": {
+					"$ref": "#/$defs/DirectionRating"
+				},
+				"rank": {
+					"description": "Posizione in classifica tra le direzioni stradali (1 = migliore).",
+					"minimum": 1,
+					"title": "Rank",
+					"type": "integer"
+				}
+			},
+			"required": [
+				"id",
+				"name",
+				"distance_m",
+				"travel_time_s",
+				"average_speed_kmh",
+				"traffic_level",
+				"rating",
+				"rank"
+			],
+			"title": "Direction",
+			"type": "object"
+		},
+		"DirectionRating": {
+			"additionalProperties": false,
+			"description": "Indicatori di qualit\u00e0, ciascuno compreso nell'intervallo chiuso [0, 1].",
+			"properties": {
+				"overall": {
+					"description": "Rating complessivo.",
+					"maximum": 1.0,
+					"minimum": 0.0,
+					"title": "Overall",
+					"type": "number"
+				},
+				"travel_time": {
+					"description": "Rating tempo di percorrenza.",
+					"maximum": 1.0,
+					"minimum": 0.0,
+					"title": "Travel Time",
+					"type": "number"
+				},
+				"noise": {
+					"description": "Rating rumore della direttrice (senso-indipendente; uguale per tutte le direzioni della stessa direttrice).",
+					"maximum": 1.0,
+					"minimum": 0.0,
+					"title": "Noise",
+					"type": "number"
+				},
+				"safety": {
+					"anyOf": [
+						{
+							"maximum": 1.0,
+							"minimum": 0.0,
+							"type": "number"
+						},
+						{
+							"type": "null"
+						}
+					],
+					"default": null,
+					"description": "Rating sicurezza (non ancora calcolato; campo opzionale)",
+					"title": "Safety"
+				}
+			},
+			"required": [
+				"overall",
+				"travel_time",
+				"noise"
+			],
+			"title": "DirectionRating",
+			"type": "object"
+		},
+		"Place": {
+			"additionalProperties": false,
+			"description": "Identificazione dell'area di studio",
+			"properties": {
+				"id": {
+					"description": "Codice identificativo univoco dell'area di studio (UUID v4).",
+					"format": "uuid4",
+					"title": "Id",
+					"type": "string",
+					"pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+				},
+				"name": {
+					"description": "Nome dell'area studio.",
+					"minLength": 1,
+					"title": "Name",
+					"type": "string"
+				}
+			},
+			"required": [
+				"id",
+				"name"
+			],
+			"title": "Place",
+			"type": "object"
+		},
+		"ReferencePeriod": {
+			"additionalProperties": false,
+			"description": "Intervallo temporale a cui si riferiscono le misurazioni.",
+			"properties": {
+				"start": {
+					"description": "Istante di inizio dell'intervallo temporale a cui si riferiscono le misurazioni (UTC, suffisso 'Z').",
+					"format": "date-time",
+					"title": "Start",
+					"type": "string",
+					"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+				},
+				"end": {
+					"description": "Istante di fine dell'intervallo temporale a cui si riferiscono le misurazioni (UTC, suffisso 'Z').",
+					"format": "date-time",
+					"title": "End",
+					"type": "string",
+					"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+				}
+			},
+			"required": [
+				"start",
+				"end"
+			],
+			"title": "ReferencePeriod",
+			"type": "object"
+		},
+		"TrafficLevel": {
+			"description": "Classificazione del livello di congestione del traffico della direzione stradale.",
+			"enum": [
+				"VERY_LOW",
+				"LOW",
+				"MEDIUM",
+				"HIGH",
+				"VERY_HIGH"
+			],
+			"title": "TrafficLevel",
+			"type": "string"
+		}
+	},
+	"additionalProperties": false,
+	"description": "Payload principale dell'API CLASTER per l'analisi delle direttrici.",
+	"properties": {
+		"schema_version": {
+			"const": "1.0",
+			"description": "Versione dello schema del payload. Valore fisso '1.0' (sorgente unica: app.version.SCHEMA_VERSION).",
+			"title": "Schema Version",
+			"type": "string"
+		},
+		"id": {
+			"description": "Identificatore globale, univoco e immutabile del payload (UUID v4). Ogni nuova elaborazione, inclusa una rielaborazione dello stesso intervallo temporale, riceve un nuovo identificativo. La ritrasmissione dello stesso payload, senza modifiche, riutilizza l'identificativo originario.",
+			"format": "uuid4",
+			"title": "Payload Id",
+			"type": "string",
+			"pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+		},
+		"generated_at": {
+			"description": "Istante di generazione del payload (UTC, suffisso 'Z').",
+			"format": "date-time",
+			"title": "Generated At",
+			"type": "string",
+			"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+		},
+		"reference_period": {
+			"$ref": "#/$defs/ReferencePeriod"
+		},
+		"place": {
+			"$ref": "#/$defs/Place"
+		},
+		"directions": {
+			"description": "Elenco delle direzioni di marcia monitorate, con dati di percorrenza, livelli di congestione, indicatori di qualit\u00e0 e posizioni in classifica.",
+			"items": {
+				"$ref": "#/$defs/Direction"
+			},
+			"minItems": 1,
+			"title": "Directions",
+			"type": "array"
+		}
+	},
+	"required": [
+		"schema_version",
+		"id",
+		"generated_at",
+		"reference_period",
+		"place",
+		"directions"
+	],
+	"title": "ClasterApiPayload",
+	"type": "object"
+}

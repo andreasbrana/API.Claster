@@ -1,0 +1,173 @@
+﻿
+/* ==========================================
+   CLASTER Project API - Custom Swagger UI
+   ========================================== */
+
+/* Intestazione istituzionale */
+
+#claster-header,
+.claster-header {
+    background-color: transparent;
+    width: 100%;
+    border-bottom: none !important;
+}
+
+/* Contenitore dei loghi */
+
+.claster-header-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+    /* Linea orizzontale di separazione */
+
+    .claster-header-content::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 20px;
+        right: 20px;
+        height: 3px;
+        background-color: #ef7d00;
+        border-radius: 2px;
+    }
+
+/* Logo CLASTER - sinistra */
+
+.claster-logo-left {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 130px;
+    object-fit: contain;
+    justify-self: start;
+}
+
+/* Contenitore dei partner istituzionali - destra */
+
+.claster-header-partners {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Logo ARPAT */
+
+.claster-logo-arpat {
+    display: block;
+    width: auto;
+    height: 110px;
+    object-fit: contain;
+}
+
+/* Logo Comune di Pisa - destra */
+
+.claster-logo-right {
+    display: block;
+    width: auto;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Distanza tra intestazione e titolo API */
+
+.swagger-ui .info {
+    margin-top: 30px;
+}
+
+/* Uniforma lo sfondo della sezione di autenticazione a quello della pagina.
+   Rimuove anche l'ombra inferiore predefinita di Swagger UI. */
+
+.swagger-ui .scheme-container {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Nasconde soltanto il selettore Servers, non il pulsante Authorize.
+   Il contenitore scheme-container include anche i controlli di autenticazione. */
+
+.swagger-ui .scheme-container .servers,
+.swagger-ui .scheme-container .schemes-server-container {
+    display: none !important;
+}
+
+/* Mantiene il pulsante Authorize allineato a destra. */
+
+.swagger-ui .scheme-container .schemes {
+    justify-content: flex-end;
+}
+
+/* Layout responsive - tablet */
+
+@media screen and (max-width: 900px) {
+
+    .claster-header-content {
+        gap: 15px;
+    }
+
+    .claster-logo-left {
+        max-height: 105px;
+    }
+
+    .claster-header-partners {
+        gap: 20px;
+    }
+
+    .claster-logo-arpat {
+        height: 90px;
+    }
+
+    .claster-logo-right {
+        height: 100px;
+    }
+}
+
+/* Layout responsive - smartphone */
+
+@media screen and (max-width: 600px) {
+
+    .claster-header-content {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px 20px;
+        gap: 12px;
+    }
+
+    .claster-logo-left {
+        max-width: 100%;
+        max-height: 75px;
+    }
+
+    .claster-header-partners {
+        justify-self: end;
+        gap: 20px;
+    }
+
+    .claster-logo-arpat {
+        height: 65px;
+    }
+
+    .claster-logo-right {
+        height: 70px;
+    }
+}
+
+/* Fallback testuale del branding istituzionale */
+
+.claster-header-content [data-branding-fallback] {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #3b4151;
+    align-self: center;
+    justify-self: start;
+}
