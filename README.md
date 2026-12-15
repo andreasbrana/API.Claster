@@ -12,7 +12,7 @@ The API enables the [Municipality of Pisa](https://www.comune.pisa.it)
 to receive and ingest periodic road traffic analyses produced by
 [ARPAT](https://www.arpat.toscana.it) for the [Marina
 di Pisa](https://en.wikipedia.org/wiki/Marina_di_Pisa) pilot area, 
-using traffic simulations with [SUMO](https://eclipse.dev/sumo)
+using traffic simulations with [SUMO](https://eclipse.dev/sumo/)
 and acoustic modelling with
 [NoiseModelling](https://noise-planet.org/noisemodelling.html).
 
