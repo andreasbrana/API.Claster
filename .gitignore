@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# CLASTER - Confidential authentication test report
+/API.Claster/Tests/obbligo di autenticazione.txt
+
+# Institutional branding assets - local use only
+/API.Claster/wwwroot/swagger-branding/images/logo-*

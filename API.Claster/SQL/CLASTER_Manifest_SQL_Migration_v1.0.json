@@ -1,0 +1,324 @@
+{
+    "Project":  "API.Claster",
+    "ManifestVersion":  "1.0",
+    "GeneratedAtUtc":  "2026-12-15T17:46:13.0363934Z",
+    "SourceRepository":  "andreasbrana/API",
+    "SourceCommit":  "f4fc4429b9ae4e4ebc66ee21146bee67cfa350f7",
+    "TargetRepository":  "andreasbrana/API.Claster",
+    "TargetBranch":  "feature/import-claster-api",
+    "Scope":  "API.Claster/SQL",
+    "Algorithm":  "SHA-256",
+    "Encoding":  "UTF-8; existing BOM preserved",
+    "LineEndings":  "LF",
+    "SelfIncluded":  false,
+    "ArtifactCount":  38,
+    "Validation":  "Static file integrity only",
+    "DeploymentPackage":  false,
+    "RuntimeCertified":  false,
+    "Artifacts":  [
+                      {
+                          "Path":  "CLASTER_claster_raw_Autorizzazioni_ACQ02_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  6221,
+                          "SHA256":  "3860fde9a70f3672011891ef517e477800603cea568a66e12d41a73d78e3280f",
+                          "SourceSHA256":  "d5e1bc3eebaeeef2f3025470baa88341f200e75ce9980b89171e906230edc831",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_raw_DDL_ACQ02_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  4340,
+                          "SHA256":  "bd0446318f4ec53b4b16da8f068fd077541657dca5bc7ed95c573cf2724276f9",
+                          "SourceSHA256":  "f156a3b27389477de287d1617cb478be4faac44a0adeccfbf8ec72a3b31debd2",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_raw_StoredProcedures_ACQ02_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  4613,
+                          "SHA256":  "130d018bec4c43f95bb931bfc1054c7310ae5a7f654bd7e8f1018f746f43fe3f",
+                          "SourceSHA256":  "130d018bec4c43f95bb931bfc1054c7310ae5a7f654bd7e8f1018f746f43fe3f",
+                          "SourceComparison":  "UNCHANGED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_raw_Verifica_ACQ02_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  1075,
+                          "SHA256":  "010ff655a5e4be80835cb34e2b6fd3dabd29e5c3c1152ffe4f6b17170caf57cb",
+                          "SourceSHA256":  "010ff655a5e4be80835cb34e2b6fd3dabd29e5c3c1152ffe4f6b17170caf57cb",
+                          "SourceComparison":  "UNCHANGED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Collaudo_P04.2_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  21709,
+                          "SHA256":  "cff59809ab49c7e61789f74799e74475df7ead6d1296d75f1f0b2d7e5a75a9f0",
+                          "SourceSHA256":  "cf399b088a586212a3f02a2db6f45974027c069fecde384eac2f58bb46d7cdff",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Collaudo_P04.3_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  27807,
+                          "SHA256":  "65480731d4615973bd0e727681ab927030f36e2986c5b292f62f000301c2870c",
+                          "SourceSHA256":  "6ea67e6d16be262233dc8ef4730ce9e889166218a9c7805ccdf39ec4cc8916c6",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Collaudo_P04.4_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  28482,
+                          "SHA256":  "4795b3f7f9792b5ddc8920dde3c065333dde174d7a02784e4f555f7efa729fc2",
+                          "SourceSHA256":  "7e5d68939d0885ff5e108a82ef5f36fc7298be757aa72218ce7daab0be155e38",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Collaudo_P04.5_v1.0.ps1",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  25266,
+                          "SHA256":  "c17e55d49c1477b5a6fb6ee8f4d593ebd6dc25265eaaabf6ddc02cbb3c4d3540",
+                          "SourceSHA256":  "869a28dc90c7a4551297c5553fb5ce9bb6ab772dcf5a8944bf4427d4972e301e",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Collaudo_P04.5_v1.1.ps1",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  25986,
+                          "SHA256":  "a4e4a5b1227e520119d896599ac02d2a764f3d6521a0125ec3338f575a184f5e",
+                          "SourceSHA256":  "43eda3c27978c5987af471b8b28f46590df9c31ca32fee26ed049b70cf26d1b4",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Collaudo_P04.6_v1.0.ps1",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  30165,
+                          "SHA256":  "bbf214b3d4020d4851281fd9c7ca717dba584bc38756e0673bbf29ae64dc27d9",
+                          "SourceSHA256":  "b5bb73845e26e09e8171d199b5f0340adeb2a371ae0b51c3c95936f376119ccf",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_CollaudoIntegrato_P04.7_v1.0.ps1",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  40833,
+                          "SHA256":  "4a65d354aad2494a1afb579179b0c2b292ba70d238abe91b724fdcab228c63cb",
+                          "SourceSHA256":  "20dac2218a66359fba1c177a34079879d25915c5513b5a83ae5d0c2dd2a7bb78",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_DDL_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  37678,
+                          "SHA256":  "b0b008d0a1caeb84ac7324c957f1cef5d14a67f02c6e79d6ec0ac2d5d4d3ab8d",
+                          "SourceSHA256":  "08a7e505c0c056addd06e9aabeb9a09e8e99985f9b7bd0eb8f9eafbdf1a3af97",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_InventarioAutorizzazioni_P05.1_v1.1.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  16249,
+                          "SHA256":  "fa4aeb17e993218307d8e4e8851ce6f13ab60ffebbba07db4d27a2d0683c7ee3",
+                          "SourceSHA256":  "5720aa3fd4c1dd1f99c3f664bdcc4da4cd967c523113218869c9338ad462a6e2",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Preflight_P04.4_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  13199,
+                          "SHA256":  "a6afadaacb076367574e84b8decba5c28c9583aa233efb6a93796f39206b47e6",
+                          "SourceSHA256":  "05e776a0eaaf08b64de770c4b55c882baa561d81b5e8f71296de5c229daa351b",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Preflight_P04.5_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  13910,
+                          "SHA256":  "49b299b116f6d74cbac2ee8350540ef02cbe811f72ef668dfc8cdafaf22f641c",
+                          "SourceSHA256":  "b1a37e143d9a6ad5012876f2047d521ce05e5da517c302fcbb37bee87f1dfa8e",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Preflight_P04.6_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  15721,
+                          "SHA256":  "d60f336bc0b17ea603e7cea01f6b8dd3dd9afd7c48d44890614ba9c6ae5c2bbc",
+                          "SourceSHA256":  "20573ca1a6cd6051f49323efad469b2903490444b9377bd2cb8af5dcd7a26774",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Riepilogo_P04.2.3.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  5836,
+                          "SHA256":  "d05514e861adb3a786ee049b313c62e08987962336fff781dd338ba9faba36ba",
+                          "SourceSHA256":  "bd5f6543b5d12e5b956c503e5eacabddaf259b8363a2d7827eaee57b341f6f7a",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_StoredProcedures_P04.2_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  23305,
+                          "SHA256":  "cb2bdef85e9bb538e67dddaec2f3d32e5b50576ca6e15af416fbcc2ff84e1ada",
+                          "SourceSHA256":  "43a1f4fde9fb8336c3beb8c16639a2ee855dee9d6c86fbe33573be53aa155a0f",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_StoredProcedures_P04.3_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  29825,
+                          "SHA256":  "13fb252a290b8d52b21325aa0c9bf19434d516d6da6cf7070d8756a597315936",
+                          "SourceSHA256":  "08b5091991bb55057a678a5945dafe866c51a382d1a0dd29b580cb06be654b5c",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_StoredProcedures_P04.4_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  55603,
+                          "SHA256":  "aa41353ed54bf3c6c361b023e51eb8859b3aa8ef02f78b155d39693ace3c33b8",
+                          "SourceSHA256":  "521ec194c2e9a19b8ef6ac967b3e7e82c3f943da6c02a7d12562e05e2d18d283",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_StoredProcedures_P04.5_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  19441,
+                          "SHA256":  "1157efb86575efbb370424215bc5641854101498727434dec688c226fbf45952",
+                          "SourceSHA256":  "e2b90837a329115e53d4b49a86ff2443e9e05326643a6d7f2c0a5cd919f0c215",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_StoredProcedures_P04.6_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  20898,
+                          "SHA256":  "a195e4c789199222e738b6c58209f8584b532c003b489f35891d587854fd1aef",
+                          "SourceSHA256":  "9f2aa423652559474dcca540d21ecdc051727558f6818fbd9926a1199225d065",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_P04.2_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  4487,
+                          "SHA256":  "ebf3e33c3e5c477743c8fe274dd8eb632cef0ed7aab2bba8efe69536b3626e67",
+                          "SourceSHA256":  "4ebd960a448079fd5fc5da9ccdc90fca47cb8e3a01c5b461f89df9b29c2aee52",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_P04.3_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  6503,
+                          "SHA256":  "fdd96193714ce44f36eac24dfb2470eec1bb399540affaa941a20fac1f018649",
+                          "SourceSHA256":  "2b65ddc43a8a8be7301fa395c308de49292f68de21da36a62e6c32c0a4da8c4a",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_P04.3_v1.1.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  6843,
+                          "SHA256":  "ddadec42a1983db909e3e67b032eb69fb64706f743b634ce579839b9a281ff19",
+                          "SourceSHA256":  "33399823c05182e528e371dca278e4c9541548221ec2bf3863e07049c701876a",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_P04.4_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  7444,
+                          "SHA256":  "1b5f9715c86bfabce834dc921052b0eadc78853bb6f1fe63085e57a775edb9c2",
+                          "SourceSHA256":  "333c2f3f0cb5bfd51fc38c4da68266886c5b5ae1d96576bfd5b2b011dd1b76fb",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_P04.5_v1.1.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  18534,
+                          "SHA256":  "15ee622a9ae1894977097cf44ed660e3933a65eb6c8834a0d0eeb96b417528bb",
+                          "SourceSHA256":  "b7c88d9699217f176d1a17318491fbd5bf7973102e7706bff5206654876c4878",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_P04.6_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  20939,
+                          "SHA256":  "300ee09902fa67e0adc8bbe7a89887dca4a62227a5ee5dc7b0c02fe3e356852a",
+                          "SourceSHA256":  "790a67a33917e79dd780341f85dd21bcf21a395665d81a0ce833dade74e007ef",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_Verifica_v1.1.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  4685,
+                          "SHA256":  "e7842e554cd28632dfb61531a781eb46b0018ccc9cb3de00b4972099453afb0f",
+                          "SourceSHA256":  "e7842e554cd28632dfb61531a781eb46b0018ccc9cb3de00b4972099453afb0f",
+                          "SourceComparison":  "UNCHANGED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_VerificaIntegrata_P04.7_v1.1.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  39728,
+                          "SHA256":  "30fe57c1276ca2bfcf4171a68b2671bff3f0096f9b40b80132fba218e015169a",
+                          "SourceSHA256":  "2c9c943a746f92f46a2633109c37f3620e96bc26d28cbb9f614e0074f63736a7",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_VerificaOwnershipChaining_P05.1.4_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  6076,
+                          "SHA256":  "32a550241dea2fec1f278e8ef761503fcbaf7170690b401bec853f9f0e42f284",
+                          "SourceSHA256":  "072fe0b409393166181f7534dba0470d7d80967b045e8845321f06f3697c1573",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_VerificaPrivilegiEffettivi_P05.1.3_v1.0.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  11537,
+                          "SHA256":  "518461c7cf44e69be6cf4b53137645ca3aaa75aefcc06157d79628c156620f7c",
+                          "SourceSHA256":  "06ff08e4c78129e3d87712ca12922bf45aaebfbe67f3976c661fd989747df6cb",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_claster_security_VerificaPrivilegiEffettivi_P05.1.3_v1.1.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  12480,
+                          "SHA256":  "b153cee427f9933ab536a16fa030344f78ddc1104dd5ebb0c1cd73c69003b49e",
+                          "SourceSHA256":  "b180c5d4ae010232459228685574607dd7bb5175acd5597cf257d130129af053",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CLASTER_P04.7.6_Manifest_baseline_SQL_v1.0.txt",
+                          "Classification":  "HISTORICAL_DOCUMENT",
+                          "BytesLF":  9607,
+                          "SHA256":  "980346beafaa87bd6b082f73339c7e00ff280fa3a43b29ff6914f874292df582",
+                          "SourceSHA256":  "980346beafaa87bd6b082f73339c7e00ff280fa3a43b29ff6914f874292df582",
+                          "SourceComparison":  "UNCHANGED"
+                      },
+                      {
+                          "Path":  "CLASTER_P04.7_Inventario_artefatti_v1.0.txt",
+                          "Classification":  "HISTORICAL_DOCUMENT",
+                          "BytesLF":  6130,
+                          "SHA256":  "14069cf4720b9a6523dd95f7fda6a9314b95ac9c76407f04ed4fc618e0f43352",
+                          "SourceSHA256":  "14069cf4720b9a6523dd95f7fda6a9314b95ac9c76407f04ed4fc618e0f43352",
+                          "SourceComparison":  "UNCHANGED"
+                      },
+                      {
+                          "Path":  "CreazionePayloadJsonStaging.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  2645,
+                          "SHA256":  "8dbaddfa07eece4d53f7a1fa10f325823f3281ccf2bf5a33a4ca9f5546cc438b",
+                          "SourceSHA256":  "89ecd909bf7d16ba8ea49735669997a06cb4cf31c8244b3882980299845cfaa6",
+                          "SourceComparison":  "MODIFIED"
+                      },
+                      {
+                          "Path":  "CreazioneSchema.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  1510,
+                          "SHA256":  "579a68c0ff3dca1a98d92a8ebab3b88bbbb0ef0a8cd600fe2e6026aa235743c8",
+                          "SourceSHA256":  "579a68c0ff3dca1a98d92a8ebab3b88bbbb0ef0a8cd600fe2e6026aa235743c8",
+                          "SourceComparison":  "UNCHANGED"
+                      },
+                      {
+                          "Path":  "CreazioneTabelle.sql",
+                          "Classification":  "MIGRATED_ARTIFACT",
+                          "BytesLF":  1067,
+                          "SHA256":  "d12a62a68d83b1ce934c5df2e01a53cada47c10b229cd4a910ed704e0fee9842",
+                          "SourceSHA256":  "d12a62a68d83b1ce934c5df2e01a53cada47c10b229cd4a910ed704e0fee9842",
+                          "SourceComparison":  "UNCHANGED"
+                      }
+                  ]
+}

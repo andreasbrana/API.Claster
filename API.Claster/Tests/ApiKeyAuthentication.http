@@ -1,0 +1,47 @@
+# Test manuali: usare soltanto un ambiente di collaudo HTTPS.
+# Sostituire i segnaposto in una copia locale non versionata.
+# readerKey deve avere payload.read e NON payload.delete o payload.write.
+# disabledKey e expiredKey devono riferirsi a credenziali configurate ma non utilizzabili.
+@baseUrl = https://localhost:7001/api/claster/traffic-analysis/payload
+@id = d148af99-8a8b-41fd-a701-54289df73f09
+@readerKey = REPLACE_WITH_LOCAL_READER_KEY
+@disabledKey = REPLACE_WITH_LOCAL_DISABLED_KEY
+@expiredKey = REPLACE_WITH_LOCAL_EXPIRED_KEY
+
+### 401 - Nessuna credenziale, anche con JSON malformato
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+
+### 401 - Credenziale malformata
+GET {{baseUrl}}/{{id}}
+X-API-Key: invalid
+
+### 401 - Header ripetuto
+GET {{baseUrl}}/{{id}}
+X-API-Key: {{readerKey}}
+X-API-Key: {{readerKey}}
+
+### 401 - Credenziale disabilitata
+GET {{baseUrl}}/{{id}}
+X-API-Key: {{disabledKey}}
+
+### 401 - Credenziale scaduta
+GET {{baseUrl}}/{{id}}
+X-API-Key: {{expiredKey}}
+
+### 403 - Client autenticato senza permesso di scrittura, prima del model binding
+POST {{baseUrl}}
+X-API-Key: {{readerKey}}
+Content-Type: application/json
+
+{
+
+### 403 - Client autenticato senza permesso di cancellazione
+DELETE {{baseUrl}}/{{id}}
+X-API-Key: {{readerKey}}
+
+### 200 se esistente, 404 se non esistente (richiede SQL Server di collaudo)
+GET {{baseUrl}}/{{id}}
+X-API-Key: {{readerKey}}

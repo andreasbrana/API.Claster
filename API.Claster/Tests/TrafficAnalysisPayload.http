@@ -1,0 +1,157 @@
+# Eseguire esclusivamente su una base dati di collaudo.
+# Cambiare payloadId con un UUID v4 mai utilizzato prima di ogni sequenza.
+# Avviare il profilo https di API.Claster e verificare la configurazione SQL.
+
+@baseUrl = https://localhost:7001/api/claster/traffic-analysis/payload
+@payloadId = d148af99-8a8b-41fd-a701-54289df73f09
+# Sostituire SOLO in una copia locale non versionata con una chiave di collaudo.
+@apiKey = REPLACE_WITH_LOCAL_TEST_KEY
+
+### 1. Prima acquisizione: HTTP 201 e Location del GET
+POST {{baseUrl}}
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "schema_version": "1.0",
+  "id": "{{payloadId}}",
+  "generated_at": "2026-11-25T10:01:00Z",
+  "reference_period": {
+    "start": "2026-11-25T09:00:00Z",
+    "end": "2026-11-25T10:00:00Z"
+  },
+  "place": {
+    "id": "2674d172-9e90-42ec-aec6-9f7fdb9a318d",
+    "name": "Area di test"
+  },
+  "directions": [
+    {
+      "id": "8f14e45f-ea4b-4a9d-bce1-784fe8f12c31",
+      "name": "Direzione di test",
+      "distance_m": 1000,
+      "travel_time_s": 100,
+      "average_speed_kmh": 36,
+      "traffic_level": "LOW",
+      "rating": {
+        "overall": 0.8,
+        "travel_time": 0.8,
+        "noise": 0.8,
+        "safety": null
+      },
+      "rank": 1
+    }
+  ]
+}
+
+### 2. Ritrasmissione identica: HTTP 200, nessuna nuova riga
+POST {{baseUrl}}
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "schema_version": "1.0",
+  "id": "{{payloadId}}",
+  "generated_at": "2026-11-25T10:01:00Z",
+  "reference_period": {
+    "start": "2026-11-25T09:00:00Z",
+    "end": "2026-11-25T10:00:00Z"
+  },
+  "place": {
+    "id": "2674d172-9e90-42ec-aec6-9f7fdb9a318d",
+    "name": "Area di test"
+  },
+  "directions": [
+    {
+      "id": "8f14e45f-ea4b-4a9d-bce1-784fe8f12c31",
+      "name": "Direzione di test",
+      "distance_m": 1000,
+      "travel_time_s": 100,
+      "average_speed_kmh": 36,
+      "traffic_level": "LOW",
+      "rating": {
+        "overall": 0.8,
+        "travel_time": 0.8,
+        "noise": 0.8,
+        "safety": null
+      },
+      "rank": 1
+    }
+  ]
+}
+
+### 3. Stesso UUID, contenuto diverso: HTTP 409, nessuna sovrascrittura
+POST {{baseUrl}}
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "schema_version": "1.0",
+  "id": "{{payloadId}}",
+  "generated_at": "2026-11-25T10:01:00Z",
+  "reference_period": {
+    "start": "2026-11-25T09:00:00Z",
+    "end": "2026-11-25T10:00:00Z"
+  },
+  "place": {
+    "id": "2674d172-9e90-42ec-aec6-9f7fdb9a318d",
+    "name": "Area di test"
+  },
+  "directions": [
+    {
+      "id": "8f14e45f-ea4b-4a9d-bce1-784fe8f12c31",
+      "name": "Direzione modificata",
+      "distance_m": 1000,
+      "travel_time_s": 100,
+      "average_speed_kmh": 36,
+      "traffic_level": "LOW",
+      "rating": {
+        "overall": 0.8,
+        "travel_time": 0.8,
+        "noise": 0.8,
+        "safety": null
+      },
+      "rank": 1
+    }
+  ]
+}
+
+### 4. GET: HTTP 200, contenuto originale e timestamp con Z
+GET {{baseUrl}}/{{payloadId}}
+X-API-Key: {{apiKey}}
+
+### 5. GUID non v4: HTTP 400
+GET {{baseUrl}}/00000000-0000-0000-0000-000000000000
+X-API-Key: {{apiKey}}
+
+### 6. Identificativo malformato: HTTP 404
+GET {{baseUrl}}/invalid-id
+X-API-Key: {{apiKey}}
+
+### 7. Elimina solo il record di collaudo: HTTP 204
+DELETE {{baseUrl}}/{{payloadId}}
+X-API-Key: {{apiKey}}
+
+### 8. GET dopo DELETE: HTTP 404
+GET {{baseUrl}}/{{payloadId}}
+X-API-Key: {{apiKey}}
+
+### 9. Recupera lo stato di un'elaborazione esistente
+GET {{baseUrl}}/{{payloadId}}/status
+X-API-Key: {{apiKey}}
+Accept: application/json
+
+### 10. Verifica uno stato relativo a un UUID non v4
+GET {{baseUrl}}/00000000-0000-0000-0000-000000000000/status
+X-API-Key: {{apiKey}}
+Accept: application/json
+
+### 11. Verifica un identificativo formalmente non valido
+GET {{baseUrl}}/invalid-id/status
+X-API-Key: {{apiKey}}
+Accept: application/json
+
+### 12. Verifica un'elaborazione inesistente
+# Accertarsi preventivamente che l'UUID non sia registrato.
+GET {{baseUrl}}/f47ac10b-58cc-4372-a567-0e02b2c3d479/status
+X-API-Key: {{apiKey}}
+Accept: application/json

@@ -1,0 +1,57 @@
+﻿<!-- Definisce il progetto ASP.NET Core e il relativo SDK. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Raggruppa le proprietà di configurazione del progetto. -->
+  <PropertyGroup>
+    <!-- Imposta .NET 8.0 come framework di destinazione. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Imposta il modello di hosting IIS fuori processo. -->
+    <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+    <!-- Imposta l'hosting IIS in-process per il sito applicativo (configurazione alternativa disattivata). -->
+    <!-- <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel> -->
+    <!-- Abilita l'analisi dei riferimenti nullable in fase di compilazione. -->
+    <Nullable>enable</Nullable>
+    <!-- Abilita le direttive using implicite fornite dall'SDK. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Imposta il namespace radice del progetto. -->
+    <RootNamespace>API.Claster</RootNamespace>
+	<!-- Imposta il nome dell'assembly generato dal progetto. -->
+    <AssemblyName>API.Claster</AssemblyName>	  
+    <!-- Identifica l'archivio locale dei segreti utente del progetto. -->
+    <UserSecretsId>4c5b3d8e-f37f-4190-9ade-801a8688263f</UserSecretsId>
+  </PropertyGroup> <!-- Chiude il gruppo delle proprietà di configurazione. -->
+
+  <!-- Raggruppa i riferimenti ai pacchetti NuGet del progetto. -->
+  <ItemGroup>
+    <!-- Fornisce le funzionalità di validazione tramite JSON Schema. -->
+    <PackageReference Include="JsonSchema.Net" Version="9.7.0" />
+    <!-- Fornisce le funzionalità di integrazione OpenAPI per ASP.NET Core. -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.34" />
+    <!-- Fornisce il provider SQL Server per Entity Framework Core. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.23" />
+    <!-- Fornisce la generazione della documentazione OpenAPI e Swagger UI. -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
+    <!-- Fornisce le annotazioni per personalizzare la documentazione OpenAPI. -->
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="9.0.6" />
+  </ItemGroup> <!-- Chiude il gruppo dei riferimenti ai pacchetti NuGet. -->
+
+  <!-- Raggruppa le dichiarazioni delle cartelle del progetto. -->
+  <ItemGroup>
+    <!-- Dichiara la cartella destinata ai documenti JSON Schema. -->
+    <Folder Include="Schemas\" />
+    <!-- Dichiara la cartella destinata alle immagini di personalizzazione di Swagger UI. -->
+    <Folder Include="wwwroot\swagger-branding\images\" />
+  </ItemGroup> <!-- Chiude il gruppo delle dichiarazioni delle cartelle. -->
+
+  <!-- Raggruppa le impostazioni di copia dei documenti JSON Schema. -->
+  <ItemGroup>
+    <!-- Aggiorna i metadati dei file JSON inclusi nella cartella Schemas. -->
+    <Content Update="Schemas\*.json">
+      <!-- Copia i file nella directory di output se più recenti o mancanti. -->
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <!-- Copia i file nella directory di pubblicazione se più recenti o mancanti. -->
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content> <!-- Chiude la definizione dei metadati dei file JSON. -->
+  </ItemGroup> <!-- Chiude il gruppo delle impostazioni di copia. -->
+
+</Project> <!-- Chiude la definizione del progetto ASP.NET Core. -->
