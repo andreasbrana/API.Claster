@@ -1,4 +1,3 @@
-
 name: Linkcheck
 
 on:
@@ -40,7 +39,6 @@ jobs:
             --timeout 30
             --max-retries 3
             --retry-wait-time 5
-            --exclude-mail
             --exclude 'https://img\.shields\.io/'
             --exclude '/badge\.svg'
             './**/*.md'
