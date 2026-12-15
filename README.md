@@ -8,10 +8,10 @@ road traffic in surrounding urban areas through the development
 of Intelligent Transport Systems (ITS) and innovative tools
 for monitoring and sustainable mobility management.
 
-The API enables the [Municipality of Pisa](https://www.comune.pisa.it)
+The API enables the [Municipality of Pisa](https://www.comune.pisa.it/)
 to receive and ingest periodic road traffic analyses produced by
-[ARPAT](https://www.arpat.toscana.it) for the [Marina
-di Pisa](https://en.wikipedia.org/wiki/Marina_di_Pisa) pilot area, 
+[ARPAT](https://www.arpat.toscana.it/) for the [Marina
+di Pisa](https://en.wikipedia.org/wiki/Marina_di_Pisa) pilot area,
 using traffic simulations with [SUMO](https://eclipse.dev/sumo/)
 and acoustic modelling with
 [NoiseModelling](https://noise-planet.org/noisemodelling.html).
